@@ -13,23 +13,11 @@ func EnLettres(n int) string {
 	if n >= 17 && n <= 19 {
 		return simples[10] + "-" + simples[n-10]
 	}
-	switch n {
-	case 20:
-		return "vingt"
-	case 30:
-		return "trente"
-	case 40:
-		return "quarante"
-	case 50:
-		return "cinquante"
-	case 60:
-		return "soixante"
-	case 70:
-		return "septante"
-	case 80:
-		return "huitante"
-	case 90:
-		return "nonante"
+	dizaines := [...]string{
+		"", "", "vingt", "trente", "quarante", "cinquante", "soixante", "septante", "huitante", "nonante",
+	}
+	if n >= 20 && n <= 90 && n%10 == 0 {
+		return dizaines[n/10]
 	}
 	return ""
 }
