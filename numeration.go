@@ -1,6 +1,6 @@
 package numeration
 
-// EnLettres converts a number from 0 to 9999 to French using septante, huitante and nonante.
+// EnLettres converts a number from 0 to 999999 to French using septante, huitante and nonante.
 // Values outside this range are not supported.
 func EnLettres(n int) string {
 	simples := [...]string{
@@ -42,7 +42,7 @@ func EnLettres(n int) string {
 		}
 		return resultat
 	}
-	if n >= 1000 && n <= 9999 {
+	if n >= 1000 && n <= 999999 {
 		milliers := n / 1000
 		reste := n % 1000
 		resultat := "mille"
