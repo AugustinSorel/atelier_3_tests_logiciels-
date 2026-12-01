@@ -56,6 +56,9 @@ func enLettres(n int, options Options, avantMille bool) string {
 			}
 			return resultat
 		}
+		if n >= 90 && !options.Nonante {
+			return "quatre-vingt-" + enLettres(n-80, options, false)
+		}
 		unite := n % 10
 		if unite == 0 {
 			return dizaines[n/10]
