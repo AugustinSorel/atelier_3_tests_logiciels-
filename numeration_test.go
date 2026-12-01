@@ -149,6 +149,14 @@ func TestEnLettres(t *testing.T) {
 		{901, "neuf cent un"},
 		{991, "neuf cent nonante-et-un"},
 		{999, "neuf cent nonante-neuf"},
+		{200, "deux cents"},
+		{300, "trois cents"},
+		{400, "quatre cents"},
+		{500, "cinq cents"},
+		{600, "six cents"},
+		{700, "sept cents"},
+		{800, "huit cents"},
+		{900, "neuf cents"},
 	}
 	for _, tc := range cases {
 		t.Run(strconv.Itoa(tc.n), func(t *testing.T) {
