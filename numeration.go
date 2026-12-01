@@ -10,13 +10,8 @@ func EnLettres(n int) string {
 	if n >= 0 && n < len(simples) {
 		return simples[n]
 	}
-	switch n {
-	case 17:
-		return "dix-sept"
-	case 18:
-		return "dix-huit"
-	case 19:
-		return "dix-neuf"
+	if n >= 17 && n <= 19 {
+		return simples[10] + "-" + simples[n-10]
 	}
 	return ""
 }
