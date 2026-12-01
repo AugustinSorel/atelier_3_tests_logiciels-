@@ -45,13 +45,16 @@ func enLettres(n int, options Options, avantMille bool) string {
 			return dizaines[6] + separateur + enLettres(n-60, options, false)
 		}
 		if n >= 80 && n < 90 && !options.Huitante {
-			if n == 80 && !avantMille {
-				return "quatre-vingts"
+			resultat := "quatre-vingt"
+			unite := n - 80
+			if unite == 0 {
+				if !avantMille {
+					resultat += "s"
+				}
+			} else {
+				resultat += "-" + simples[unite]
 			}
-			if n == 80 {
-				return "quatre-vingt"
-			}
-			return "quatre-vingt-" + simples[n-80]
+			return resultat
 		}
 		unite := n % 10
 		if unite == 0 {
