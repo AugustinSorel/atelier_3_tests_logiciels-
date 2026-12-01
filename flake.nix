@@ -10,7 +10,7 @@
       system = "x86_64-linux";
       pkgs = inputs.nixpkgs.legacyPackages.${system};
       watch = pkgs.writeShellScriptBin "watch" ''
-        exec ${pkgs.watchexec}/bin/watchexec --restart --exts go -- ${pkgs.go}/bin/go run .
+        exec ${pkgs.watchexec}/bin/watchexec --restart --exts go -- ${pkgs.go}/bin/go test ./...
       '';
     in
     {
