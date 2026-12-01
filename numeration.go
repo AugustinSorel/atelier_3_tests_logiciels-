@@ -1,8 +1,21 @@
 package numeration
 
+// Options selects regional forms when true, or French forms when false.
+type Options struct {
+	Septante bool
+	Huitante bool
+	Nonante  bool
+}
+
 // EnLettres converts a number from 0 to 999999 to French using septante, huitante and nonante.
 // Values outside this range are not supported.
 func EnLettres(n int) string {
+	return EnLettresAvecOptions(n, Options{Septante: true, Huitante: true, Nonante: true})
+}
+
+// EnLettresAvecOptions converts a number from 0 to 999999 with independent regional choices.
+// Values outside this range are not supported.
+func EnLettresAvecOptions(n int, options Options) string {
 	if n < 0 || n > 999999 {
 		return ""
 	}
