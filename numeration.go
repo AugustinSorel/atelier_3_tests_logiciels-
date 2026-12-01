@@ -21,6 +21,9 @@ func EnLettres(n int) string {
 		if unite == 0 {
 			return dizaines[n/10]
 		}
+		if unite == 1 {
+			return dizaines[n/10] + "-et-un"
+		}
 		if unite >= 2 {
 			return dizaines[n/10] + "-" + simples[unite]
 		}
