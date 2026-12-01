@@ -309,3 +309,36 @@ func TestQuatreVingts(t *testing.T) {
 		})
 	}
 }
+
+func TestQuatreVingtDix(t *testing.T) {
+	cases := []struct {
+		n    int
+		want string
+	}{
+		{70, "septante"},
+		{80, "huitante"},
+		{90, "quatre-vingt-dix"},
+		{91, "quatre-vingt-onze"},
+		{92, "quatre-vingt-douze"},
+		{93, "quatre-vingt-treize"},
+		{94, "quatre-vingt-quatorze"},
+		{95, "quatre-vingt-quinze"},
+		{96, "quatre-vingt-seize"},
+		{97, "quatre-vingt-dix-sept"},
+		{98, "quatre-vingt-dix-huit"},
+		{99, "quatre-vingt-dix-neuf"},
+		{199, "cent quatre-vingt-dix-neuf"},
+		{999, "neuf cent quatre-vingt-dix-neuf"},
+		{91000, "quatre-vingt-onze mille"},
+		{991991, "neuf cent quatre-vingt-onze mille neuf cent quatre-vingt-onze"},
+		{999999, "neuf cent quatre-vingt-dix-neuf mille neuf cent quatre-vingt-dix-neuf"},
+	}
+	options := numeration.Options{Septante: true, Huitante: true}
+	for _, tc := range cases {
+		t.Run(strconv.Itoa(tc.n), func(t *testing.T) {
+			if got := numeration.EnLettresAvecOptions(tc.n, options); got != tc.want {
+				t.Errorf("EnLettresAvecOptions(%d, %+v) = %q, want %q", tc.n, options, got, tc.want)
+			}
+		})
+	}
+}
