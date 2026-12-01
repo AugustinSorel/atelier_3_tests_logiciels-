@@ -35,5 +35,8 @@ func EnLettres(n int) string {
 		}
 		return resultat
 	}
+	if n >= 200 && n <= 999 && n%100 != 0 {
+		return EnLettres(n/100) + " cent " + EnLettres(n%100)
+	}
 	return ""
 }
