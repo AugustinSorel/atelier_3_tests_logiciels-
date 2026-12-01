@@ -236,3 +236,38 @@ func TestEnLettres(t *testing.T) {
 		})
 	}
 }
+
+func TestSoixanteDix(t *testing.T) {
+	cases := []struct {
+		n    int
+		want string
+	}{
+		{0, "z\u00e9ro"},
+		{31, "trente-et-un"},
+		{69, "soixante-neuf"},
+		{70, "soixante-dix"},
+		{71, "soixante-et-onze"},
+		{72, "soixante-douze"},
+		{73, "soixante-treize"},
+		{74, "soixante-quatorze"},
+		{75, "soixante-quinze"},
+		{76, "soixante-seize"},
+		{77, "soixante-dix-sept"},
+		{78, "soixante-dix-huit"},
+		{79, "soixante-dix-neuf"},
+		{80, "huitante"},
+		{90, "nonante"},
+		{171, "cent soixante-et-onze"},
+		{771, "sept cent soixante-et-onze"},
+		{71000, "soixante-et-onze mille"},
+		{171771, "cent soixante-et-onze mille sept cent soixante-et-onze"},
+	}
+	options := numeration.Options{Huitante: true, Nonante: true}
+	for _, tc := range cases {
+		t.Run(strconv.Itoa(tc.n), func(t *testing.T) {
+			if got := numeration.EnLettresAvecOptions(tc.n, options); got != tc.want {
+				t.Errorf("EnLettresAvecOptions(%d, %+v) = %q, want %q", tc.n, options, got, tc.want)
+			}
+		})
+	}
+}
