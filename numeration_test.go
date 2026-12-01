@@ -29,6 +29,9 @@ func TestEnLettres(t *testing.T) {
 		{14, "quatorze"},
 		{15, "quinze"},
 		{16, "seize"},
+		{17, "dix-sept"},
+		{18, "dix-huit"},
+		{19, "dix-neuf"},
 	}
 	for _, tc := range cases {
 		t.Run(strconv.Itoa(tc.n), func(t *testing.T) {
