@@ -19,5 +19,8 @@ func EnLettres(n int) string {
 	if n >= 20 && n <= 90 && n%10 == 0 {
 		return dizaines[n/10]
 	}
+	if n >= 20 && n <= 99 && n%10 >= 2 {
+		return EnLettres(n/10*10) + "-" + EnLettres(n%10)
+	}
 	return ""
 }
