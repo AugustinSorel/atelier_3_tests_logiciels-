@@ -28,12 +28,13 @@ func EnLettres(n int) string {
 		return dizaines[n/10] + separateur + simples[unite]
 	}
 	if n >= 100 && n <= 999 {
-		resultat := "cent"
-		if n >= 200 {
-			resultat = EnLettres(n/100) + " cent"
-		}
+		centaines := n / 100
 		reste := n % 100
-		if n >= 200 && reste == 0 {
+		resultat := "cent"
+		if centaines > 1 {
+			resultat = EnLettres(centaines) + " " + resultat
+		}
+		if centaines > 1 && reste == 0 {
 			resultat += "s"
 		}
 		if reste > 0 {
