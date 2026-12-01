@@ -40,6 +40,20 @@ func TestEnLettres(t *testing.T) {
 		{70, "septante"},
 		{80, "huitante"},
 		{90, "nonante"},
+		{22, "vingt-deux"},
+		{23, "vingt-trois"},
+		{29, "vingt-neuf"},
+		{32, "trente-deux"},
+		{45, "quarante-cinq"},
+		{56, "cinquante-six"},
+		{67, "soixante-sept"},
+		{72, "septante-deux"},
+		{78, "septante-huit"},
+		{82, "huitante-deux"},
+		{84, "huitante-quatre"},
+		{89, "huitante-neuf"},
+		{92, "nonante-deux"},
+		{99, "nonante-neuf"},
 	}
 	for _, tc := range cases {
 		t.Run(strconv.Itoa(tc.n), func(t *testing.T) {
