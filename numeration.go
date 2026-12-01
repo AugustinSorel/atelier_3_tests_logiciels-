@@ -1,6 +1,6 @@
 package numeration
 
-// EnLettres converts a number from 0 to 99 to French using septante, huitante and nonante.
+// EnLettres converts a number from 0 to 199 to French using septante, huitante and nonante.
 // Values outside this range are not supported.
 func EnLettres(n int) string {
 	simples := [...]string{
@@ -26,6 +26,12 @@ func EnLettres(n int) string {
 			separateur = "-et-"
 		}
 		return dizaines[n/10] + separateur + simples[unite]
+	}
+	if n == 100 {
+		return "cent"
+	}
+	if n > 100 && n <= 199 {
+		return "cent " + EnLettres(n-100)
 	}
 	return ""
 }
