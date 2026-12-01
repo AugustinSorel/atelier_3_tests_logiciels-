@@ -42,15 +42,14 @@ func EnLettres(n int) string {
 		}
 		return resultat
 	}
-	if n == 1000 {
-		return "mille"
-	}
-	if n > 1000 && n <= 1999 {
-		return "mille " + EnLettres(n-1000)
-	}
-	if n >= 2000 && n <= 9999 {
-		resultat := EnLettres(n/1000) + " mille"
-		if reste := n % 1000; reste > 0 {
+	if n >= 1000 && n <= 9999 {
+		milliers := n / 1000
+		reste := n % 1000
+		resultat := "mille"
+		if milliers > 1 {
+			resultat = EnLettres(milliers) + " " + resultat
+		}
+		if reste > 0 {
 			resultat += " " + EnLettres(reste)
 		}
 		return resultat
