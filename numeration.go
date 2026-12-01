@@ -1,13 +1,15 @@
 package numeration
 
-import "strings"
-
 // EnLettres converts a number from 0 to 999999 to French using septante, huitante and nonante.
 // Values outside this range are not supported.
 func EnLettres(n int) string {
 	if n < 0 || n > 999999 {
 		return ""
 	}
+	return enLettres(n, false)
+}
+
+func enLettres(n int, avantMille bool) string {
 	simples := [...]string{
 		"z\u00e9ro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit",
 		"neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize",
@@ -37,13 +39,13 @@ func EnLettres(n int) string {
 		reste := n % 100
 		resultat := "cent"
 		if centaines > 1 {
-			resultat = EnLettres(centaines) + " " + resultat
+			resultat = enLettres(centaines, false) + " " + resultat
 		}
-		if centaines > 1 && reste == 0 {
+		if centaines > 1 && reste == 0 && !avantMille {
 			resultat += "s"
 		}
 		if reste > 0 {
-			resultat += " " + EnLettres(reste)
+			resultat += " " + enLettres(reste, false)
 		}
 		return resultat
 	}
@@ -51,14 +53,10 @@ func EnLettres(n int) string {
 	reste := n % 1000
 	resultat := "mille"
 	if milliers > 1 {
-		prefixe := EnLettres(milliers)
-		if milliers >= 200 && milliers%100 == 0 {
-			prefixe = strings.TrimSuffix(prefixe, "s")
-		}
-		resultat = prefixe + " " + resultat
+		resultat = enLettres(milliers, true) + " " + resultat
 	}
 	if reste > 0 {
-		resultat += " " + EnLettres(reste)
+		resultat += " " + enLettres(reste, false)
 	}
 	return resultat
 }
