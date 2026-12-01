@@ -233,6 +233,10 @@ func TestEnLettres(t *testing.T) {
 			if got := numeration.EnLettres(tc.n); got != tc.want {
 				t.Errorf("EnLettres(%d) = %q, want %q", tc.n, got, tc.want)
 			}
+			options := numeration.Options{Septante: true, Huitante: true, Nonante: true}
+			if got := numeration.EnLettresAvecOptions(tc.n, options); got != tc.want {
+				t.Errorf("EnLettresAvecOptions(%d, %+v) = %q, want %q", tc.n, options, got, tc.want)
+			}
 		})
 	}
 }
@@ -338,6 +342,70 @@ func TestQuatreVingtDix(t *testing.T) {
 		t.Run(strconv.Itoa(tc.n), func(t *testing.T) {
 			if got := numeration.EnLettresAvecOptions(tc.n, options); got != tc.want {
 				t.Errorf("EnLettresAvecOptions(%d, %+v) = %q, want %q", tc.n, options, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestOptionsIndependantes(t *testing.T) {
+	cases := []struct {
+		options numeration.Options
+		want    [6]string
+	}{
+		{numeration.Options{}, [6]string{
+			"soixante-dix", "soixante-et-onze", "quatre-vingts", "quatre-vingt-un", "quatre-vingt-dix", "quatre-vingt-onze",
+		}},
+		{numeration.Options{Septante: true}, [6]string{
+			"septante", "septante-et-un", "quatre-vingts", "quatre-vingt-un", "quatre-vingt-dix", "quatre-vingt-onze",
+		}},
+		{numeration.Options{Huitante: true}, [6]string{
+			"soixante-dix", "soixante-et-onze", "huitante", "huitante-et-un", "quatre-vingt-dix", "quatre-vingt-onze",
+		}},
+		{numeration.Options{Nonante: true}, [6]string{
+			"soixante-dix", "soixante-et-onze", "quatre-vingts", "quatre-vingt-un", "nonante", "nonante-et-un",
+		}},
+		{numeration.Options{Septante: true, Huitante: true}, [6]string{
+			"septante", "septante-et-un", "huitante", "huitante-et-un", "quatre-vingt-dix", "quatre-vingt-onze",
+		}},
+		{numeration.Options{Septante: true, Nonante: true}, [6]string{
+			"septante", "septante-et-un", "quatre-vingts", "quatre-vingt-un", "nonante", "nonante-et-un",
+		}},
+		{numeration.Options{Huitante: true, Nonante: true}, [6]string{
+			"soixante-dix", "soixante-et-onze", "huitante", "huitante-et-un", "nonante", "nonante-et-un",
+		}},
+		{numeration.Options{Septante: true, Huitante: true, Nonante: true}, [6]string{
+			"septante", "septante-et-un", "huitante", "huitante-et-un", "nonante", "nonante-et-un",
+		}},
+	}
+	for i, tc := range cases {
+		t.Run(strconv.Itoa(i), func(t *testing.T) {
+			for j, n := range [...]int{70, 71, 80, 81, 90, 91} {
+				if got := numeration.EnLettresAvecOptions(n, tc.options); got != tc.want[j] {
+					t.Errorf("EnLettresAvecOptions(%d, %+v) = %q, want %q", n, tc.options, got, tc.want[j])
+				}
+			}
+		})
+	}
+}
+
+func TestFormesFrancaises(t *testing.T) {
+	cases := []struct {
+		n    int
+		want string
+	}{
+		{200200, "deux cent mille deux cents"},
+		{80080, "quatre-vingt mille quatre-vingts"},
+		{280280, "deux cent quatre-vingt mille deux cent quatre-vingts"},
+		{717180, "sept cent dix-sept mille cent quatre-vingts"},
+		{771891, "sept cent soixante-et-onze mille huit cent quatre-vingt-onze"},
+		{780780, "sept cent quatre-vingt mille sept cent quatre-vingts"},
+		{808080, "huit cent huit mille quatre-vingts"},
+		{999999, "neuf cent quatre-vingt-dix-neuf mille neuf cent quatre-vingt-dix-neuf"},
+	}
+	for _, tc := range cases {
+		t.Run(strconv.Itoa(tc.n), func(t *testing.T) {
+			if got := numeration.EnLettresAvecOptions(tc.n, numeration.Options{}); got != tc.want {
+				t.Errorf("EnLettresAvecOptions(%d, Options{}) = %q, want %q", tc.n, got, tc.want)
 			}
 		})
 	}
