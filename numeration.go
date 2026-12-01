@@ -38,10 +38,11 @@ func enLettres(n int, options Options, avantMille bool) string {
 	}
 	if n < 100 {
 		if n >= 70 && n < 80 && !options.Septante {
+			separateur := "-"
 			if n == 71 {
-				return "soixante-et-onze"
+				separateur = "-et-"
 			}
-			return "soixante-" + enLettres(n-60, options, false)
+			return dizaines[6] + separateur + enLettres(n-60, options, false)
 		}
 		unite := n % 10
 		if unite == 0 {
