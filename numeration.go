@@ -19,10 +19,10 @@ func EnLettresAvecOptions(n int, options Options) string {
 	if n < 0 || n > 999999 {
 		return ""
 	}
-	return enLettres(n, false)
+	return enLettres(n, options, false)
 }
 
-func enLettres(n int, avantMille bool) string {
+func enLettres(n int, options Options, avantMille bool) string {
 	simples := [...]string{
 		"z\u00e9ro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit",
 		"neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize",
@@ -37,6 +37,12 @@ func enLettres(n int, avantMille bool) string {
 		"", "", "vingt", "trente", "quarante", "cinquante", "soixante", "septante", "huitante", "nonante",
 	}
 	if n < 100 {
+		if n >= 70 && n < 80 && !options.Septante {
+			if n == 71 {
+				return "soixante-et-onze"
+			}
+			return "soixante-" + enLettres(n-60, options, false)
+		}
 		unite := n % 10
 		if unite == 0 {
 			return dizaines[n/10]
@@ -52,13 +58,13 @@ func enLettres(n int, avantMille bool) string {
 		reste := n % 100
 		resultat := "cent"
 		if centaines > 1 {
-			resultat = enLettres(centaines, false) + " " + resultat
+			resultat = enLettres(centaines, options, false) + " " + resultat
 		}
 		if centaines > 1 && reste == 0 && !avantMille {
 			resultat += "s"
 		}
 		if reste > 0 {
-			resultat += " " + enLettres(reste, false)
+			resultat += " " + enLettres(reste, options, false)
 		}
 		return resultat
 	}
@@ -66,10 +72,10 @@ func enLettres(n int, avantMille bool) string {
 	reste := n % 1000
 	resultat := "mille"
 	if milliers > 1 {
-		resultat = enLettres(milliers, true) + " " + resultat
+		resultat = enLettres(milliers, options, true) + " " + resultat
 	}
 	if reste > 0 {
-		resultat += " " + enLettres(reste, false)
+		resultat += " " + enLettres(reste, options, false)
 	}
 	return resultat
 }
